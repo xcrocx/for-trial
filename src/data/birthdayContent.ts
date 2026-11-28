@@ -77,7 +77,7 @@ export const birthdayContent = {
   audio: {
     backgroundMusicSrc: '/audio/background-music.mp3',
     backgroundMusicTitle: 'Our Little Melody',
-    voiceMessageSrc: '/audio/birthday-voice.mp3',
+    voiceMessageSrc: '/audio/birthday-voice.mp4',
     voiceMessageHeading: "There's something I wanted to tell you myself.",
     voiceMessageSubtext:
       'Put your headphones on if you can, press play, and listen closely.',
