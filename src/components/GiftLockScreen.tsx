@@ -98,6 +98,16 @@ export function GiftLockScreen({
 
         {/* 3D-style Wine Red Velvet Gift Box */}
         <motion.div
+          onClick={onManualUnwrap}
+          role="button"
+          tabIndex={0}
+          aria-label="Tap to unwrap gift early"
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              onManualUnwrap();
+            }
+          }}
           initial={{ opacity: 0, scale: 0.92 }}
           animate={{
             opacity: 1,
@@ -108,7 +118,7 @@ export function GiftLockScreen({
             y: { duration: 4, repeat: Infinity, ease: 'easeInOut' },
             scale: { duration: 0.6 },
           }}
-          className="relative my-4 flex items-center justify-center"
+          className="relative my-4 flex cursor-pointer items-center justify-center transition-transform hover:scale-105 active:scale-95"
         >
           <motion.div
             aria-hidden="true"

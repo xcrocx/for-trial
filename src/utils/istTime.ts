@@ -9,6 +9,34 @@ export interface CountdownParts {
 }
 
 /**
+ * Computes a quick countdown from `durationSeconds` (e.g. 9 seconds)
+ * starting from when the page is opened.
+ */
+export function getQuickCountdown(
+  startTimeMs: number,
+  durationSeconds: number = 9,
+  nowMs: number = Date.now(),
+): CountdownParts {
+  const targetMs = startTimeMs + durationSeconds * 1000;
+  const diff = Math.max(0, targetMs - nowMs);
+
+  const totalSeconds = Math.ceil(diff / 1000);
+  const days = Math.floor(totalSeconds / 86400);
+  const hours = Math.floor((totalSeconds % 86400) / 3600);
+  const minutes = Math.floor((totalSeconds % 3600) / 60);
+  const seconds = totalSeconds % 60;
+
+  return {
+    days,
+    hours,
+    minutes,
+    seconds,
+    totalMs: diff,
+    isUnlocked: diff <= 0,
+  };
+}
+
+/**
  * Computes remaining time until the IST target instant (Asia/Kolkata).
  * Since targetDateIso includes explicit `+05:30` offset (or UTC timestamp),
  * Date.parse yields the exact epoch ms independent of the visitor's device timezone.

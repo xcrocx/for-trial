@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
-import { birthdayContent } from './data/birthdayContent';
-import { getISTCountdown } from './utils/istTime';
+import { CountdownParts, getQuickCountdown } from './utils/istTime';
 import { ParticleBurst } from './components/ParticleBurst';
 import { FloatingAmbient } from './components/FloatingAmbient';
 import { MusicPlayer } from './components/MusicPlayer';
@@ -23,15 +22,14 @@ import { SecretMessageProvider } from './components/SecretMessageContext';
 
 type ExperiencePhase = 'locked' | 'reveal' | 'main';
 
+const INITIAL_COUNTDOWN_SECONDS = 9;
+
 export function App() {
-  const [countdown, setCountdown] = useState(() =>
-    getISTCountdown(birthdayContent.recipient.targetDateIso),
+  const [sessionStartTime] = useState(() => Date.now());
+  const [countdown, setCountdown] = useState<CountdownParts>(() =>
+    getQuickCountdown(sessionStartTime, INITIAL_COUNTDOWN_SECONDS, sessionStartTime),
   );
-  const [phase, setPhase] = useState<ExperiencePhase>(() =>
-    getISTCountdown(birthdayContent.recipient.targetDateIso).isUnlocked
-      ? 'main'
-      : 'locked',
-  );
+  const [phase, setPhase] = useState<ExperiencePhase>('locked');
   const [isUnwrapping, setIsUnwrapping] = useState(false);
   const [burstState, setBurstState] = useState<{
     trigger: number;
@@ -64,7 +62,7 @@ export function App() {
     if (phase !== 'locked') return;
 
     const tick = () => {
-      const next = getISTCountdown(birthdayContent.recipient.targetDateIso);
+      const next = getQuickCountdown(sessionStartTime, INITIAL_COUNTDOWN_SECONDS);
       setCountdown(next);
 
       if (next.isUnlocked && !autoUnwrapStartedRef.current) {
@@ -73,9 +71,9 @@ export function App() {
     };
 
     tick();
-    const id = window.setInterval(tick, 1000);
+    const id = window.setInterval(tick, 200);
     return () => window.clearInterval(id);
-  }, [phase, triggerGiftUnwrap]);
+  }, [phase, sessionStartTime, triggerGiftUnwrap]);
 
   const handleEnterUniverse = () => {
     setPhase('main');

@@ -84,12 +84,12 @@ export const birthdayContent = {
   },
 
   lockScreen: {
-    eyebrow: 'A little secret waiting for midnight',
+    eyebrow: 'A little secret waiting for you',
     heading: 'Someone has a very special birthday coming up...',
-    subtext: 'Your present is waiting. But patience, sweetheart.',
+    subtext: 'Your present is waiting. Unwrapping in just 9 seconds, sweetheart.',
     unlockedHeading: 'It is officially your day, sweetheart.',
     unlockedButton: 'UNWRAP YOUR GIFT ❤️',
-    timezoneNote: 'Counting down in IST (Asia/Kolkata)',
+    timezoneNote: 'Unwrapping in a few seconds... (or tap gift to open now)',
   },
 
   giftReveal: {
